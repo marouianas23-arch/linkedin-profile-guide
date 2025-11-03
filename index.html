@@ -1,14 +1,94 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LinkedIn Profile Improvement Guide</title>
-    <script type="module" crossorigin src="/assets/index-D2x48ZtW.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cxohm6Uh.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VW Online-Test Vorbereitung - Kfz-Mechatroniker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="logo-section">
+                <h1>VW Online-Test Vorbereitung</h1>
+                <h2>Ausbildung zum Kfz-Mechatroniker</h2>
+            </div>
+            <div class="info-box">
+                <h3>Testinformationen</h3>
+                <ul>
+                    <li><strong>Dauer:</strong> 20 Minuten</li>
+                    <li><strong>Anzahl der Fragen:</strong> 10</li>
+                    <li><strong>Abschnitte:</strong> Numerisches Denken, Verbales Denken, Technisches Wissen, Persönlichkeitstest</li>
+                    <li><strong>Auswertung:</strong> Sofort nach Testende</li>
+                </ul>
+                <p class="info-text">
+                    Dieser Test simuliert den VW-Online-Test für Bewerber. Beantworte alle Fragen sorgfältig. 
+                    Der Timer läuft automatisch ab, sobald du den Test startest.
+                </p>
+            </div>
+            <button id="start-btn" class="btn btn-primary">Test starten</button>
+        </div>
+
+        <!-- Test Screen -->
+        <div id="test-screen" class="screen">
+            <div class="test-header">
+                <div class="timer-section">
+                    <span class="timer-label">Verbleibende Zeit:</span>
+                    <span id="timer" class="timer">20:00</span>
+                </div>
+                <div class="progress-section">
+                    <span class="progress-label">Frage <span id="current-question">1</span> von <span id="total-questions">10</span></span>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="section-badge" id="section-badge">Numerisches Denken</div>
+                <h3 class="question-text" id="question-text"></h3>
+                <div id="answers-container" class="answers-container"></div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="btn btn-secondary" disabled>Zurück</button>
+                <button id="next-btn" class="btn btn-primary">Weiter</button>
+                <button id="submit-btn" class="btn btn-success" style="display: none;">Test abschließen</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-header">
+                <h1>Testergebnis</h1>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-percentage" class="score-percentage">0%</span>
+                    </div>
+                    <p class="score-text">
+                        <span id="correct-answers">0</span> von <span id="total-scored-questions">8</span> Fragen richtig
+                    </p>
+                </div>
+            </div>
+
+            <div class="results-breakdown">
+                <h3>Ergebnisse nach Abschnitten</h3>
+                <div id="section-results" class="section-results"></div>
+            </div>
+
+            <div class="detailed-results">
+                <h3>Detaillierte Auswertung</h3>
+                <div id="detailed-answers" class="detailed-answers"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="restart-btn" class="btn btn-primary">Test wiederholen</button>
+                <button id="print-btn" class="btn btn-secondary">Ergebnis drucken</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
 </html>
